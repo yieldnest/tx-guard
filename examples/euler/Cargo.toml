@@ -1,0 +1,14 @@
+[package]
+name = "euler-prover"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+risc0-zkvm = { version = "=3.2.0", default-features = false, features = ["client", "disable-dev-mode"] }
+hex = "0.4"
+
+[build-dependencies]
+risc0-build = "3"
+
+[package.metadata.risc0]
+methods = ["guest"]

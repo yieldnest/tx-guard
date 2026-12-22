@@ -19,3 +19,5 @@ Authorized strategist
 - **Binding.** Commit to chain, vault, adapter, strategist, ordered targets, values and full calldata, policy version, program identity, snapshot, nonce and expiry. Use unambiguous encoding, equal array lengths, single-use authorization and reentrancy protection.
 - **Execution.** A proof of simulation can go stale. Enforce minimum output, authorized recipients, residual allowances and relevant final-state limits on-chain. Retain per-call restrictions for intermediate states. A timelocked policy update must invalidate obsolete proofs.
 - **Failure.** An unavailable prover should halt proof-dependent allocations without disabling ordinary exits. Test that separation with actual hook and buffer configurations.
+
+[Portfolio mandates and ZK proofs](portfolio-proofs.md) extends this sketch with reusable risk calculations, trade-specific bounds and persistent volume accounting.
