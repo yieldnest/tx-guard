@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.24;
 
-import {EulerQuietRate, IEulerMarket, IRiscZeroVerifier} from "../src/EulerQuietRate.sol";
+import {EulerQuietRate, IEulerMarket, IRiscZeroVerifier} from "./EulerQuietRate.sol";
 
 interface Vm {
     function warp(uint256 time) external;

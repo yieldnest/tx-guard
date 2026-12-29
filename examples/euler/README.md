@@ -27,7 +27,7 @@ The first invocation prints the compiled guest image ID. The second generates an
 
 ## Integration on a test vault
 
-1. Deploy [EulerQuietRate](../../src/EulerQuietRate.sol) with the EVK vault, a trusted [RISC Zero verifier](https://github.com/risc0/risc0-ethereum/blob/main/contracts/src/IRiscZeroVerifier.sol) compatible with the guest SDK, the reviewed image ID and a positive fixed per-second rate scaled by 1e27.
+1. Deploy [EulerQuietRate](../../test/examples/euler/EulerQuietRate.sol) with the EVK vault, a trusted [RISC Zero verifier](https://github.com/risc0/risc0-ethereum/blob/main/contracts/src/IRiscZeroVerifier.sol) compatible with the guest SDK, the reviewed image ID and a positive fixed per-second rate scaled by 1e27.
 2. The [vault governor](https://github.com/euler-xyz/euler-vault-kit/blob/master/src/EVault/modules/Governance.sol) installs this instance as both interest rate model and sole hook for OP_LIQUIDATE (2048). Call `start()` once. This replaces existing hook and rate logic. Use a dedicated test market.
 3. Read chain ID, vault and model addresses, model.quietSince() and latest block timestamp. Supply those five values in that order to `cargo run --locked -- prove`. Submit the printed `asOf` and `seal` to `applyProof(uint64,bytes)`. It calls vault.touch() to request a rate refresh.
 

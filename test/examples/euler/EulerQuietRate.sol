@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.24;
 
-import {IRiscZeroVerifier, RiscZeroProof} from "./RiscZeroProof.sol";
+import {IRiscZeroVerifier, RiscZeroProof} from "../../../src/RiscZeroProof.sol";
 
 interface IEulerMarket {
     function hookConfig() external view returns (address, uint32);
