@@ -4,6 +4,10 @@
 
 [Proposed Guard V2](../specification.md) describes the permission model, validator boundaries, example policies and migration plan.
 
+[Transaction authorization across eight systems](vault-architectures.md) · Caller permissions, calldata checks and settlement
+
+[Solidity policy builder study](composables.md) · [Reproduce the batch coverage analysis](composables.py)
+
 [All call signatures](calls.md) · [Offline call explorer](calls.html) · [Raw and decoded CSVs](calls.zip)
 
 [Combined results brief](results.md) · [IPOR report and full fuse ranking](ipor.md) · [Veda report and decoder study](veda.md) · [Coverage by network](coverage.csv)

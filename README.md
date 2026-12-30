@@ -8,6 +8,7 @@ Proposed transaction policies for vault curators. Guard checks who may call a ta
 |---|---|
 | [Guard V2 specification](docs/specification.md) | Five parameter operators, strategist policies, examples and acceptance tests |
 | [YieldNest compatibility](docs/compatibility.md) | Current processor behavior, migration rules and release checks |
+| [Transaction authorization across eight systems](docs/research/vault-architectures.md) | Caller permissions, calldata checks, workflows and settlement |
 | [Production study](docs/research/README.md) | IPOR and Veda activity, methodology and datasets |
 | [Call explorer](https://yieldnest-vault-call-explorer.calmradish.chatgpt.site/) | Search calls, selectors, arguments and raw calldata |
 | [Proof-based alternatives](docs/research/proofs.md) | Where Merkle or validity proofs could fit |
