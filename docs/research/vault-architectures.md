@@ -83,6 +83,14 @@ The two instructions are individually approved and matched on metadata. Check al
 
 The host includes callback markets when [refreshing balances and checking limits](https://github.com/IPOR-Labs/ipor-fusion/blob/1613789c4d6a339a51dea6cf3138ca744995b82e/contracts/vaults/PlasmaVault.sol#L1905-L1923). The [verified swap fuse](https://github.com/IPOR-Labs/ipor-fusion/blob/1613789c4d6a339a51dea6cf3138ca744995b82e/contracts/fuses/universal_token_swapper/UniversalTokenSwapperWithVerificationFuse.sol#L153-L218) measures executor flows so unrelated vault inflows do not count as swap proceeds. Review the precise fuse version and enabled limits.
 
+#### DeFi Saver Actions as a portable alternative to fuses
+
+DeFi Saver’s [Recipe Creator](https://defisaver.com/features/recipe-creator) uses 100+ actions in production. [Standard actions](https://github.com/defisaver/defisaver-v3-contracts/blob/main/docs/protocol/actions.md) run in the wallet’s context across Safe, DSProxy, DSAProxy and SummerFi. A recipe can pass one action’s actual output into the next.
+
+The [ERC-4626 adapter](https://github.com/defisaver/defisaver-v3-contracts/blob/main/contracts/actions/utils/TokenizedVaultAdapter.sol) handles approvals, deposits and a caller-supplied minimum share count. Tx Guard would still need to restrict the destination and receiver, enforce a meaningful minimum and check portfolio limits after execution.
+
+DeFi Saver [reports audits](https://help.defisaver.com/general/what-is-defi-saver/defi-saver-and-security) of its architecture and Recipe Creator by ConsenSys Diligence and Dedaub. Coverage of this specific adapter revision remains unverified. Before allowing `delegatecall`, review the exact deployed code and its dependencies for each supported wallet.
+
 ### Enzyme Blue · adapter-declared flows and policy hooks
 
 The [Comptroller](https://github.com/enzymefinance/protocol/blob/7200e4d3cb76603af2e52aca97f15088853af532/contracts/release/core/fund/comptroller/ComptrollerLib.sol#L218-L252) dispatches to selected extensions. [IntegrationManager](https://github.com/enzymefinance/protocol/blob/7200e4d3cb76603af2e52aca97f15088853af532/contracts/release/extensions/integration-manager/IntegrationManager.sol#L83-L104) checks that the original caller may manage the fund. Its [pre/post logic](https://github.com/enzymefinance/protocol/blob/7200e4d3cb76603af2e52aca97f15088853af532/contracts/release/extensions/integration-manager/IntegrationManager.sol#L291-L408) asks the adapter which assets it needs, maximum spends, minimum receipts and how assets should be provided.
