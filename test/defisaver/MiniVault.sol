@@ -1,9 +1,12 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.24;
 
-import {DeFiSaverActions} from "../../src/DeFiSaverActions.sol";
+import {Guard} from "../../src/Guard.sol";
 
-contract MiniVault is DeFiSaverActions {
+contract MiniVault {
+    using Guard for Guard.State;
+
+    Guard.State private guard;
     address public immutable owner = msg.sender;
     error Unauthorized();
 
@@ -12,11 +15,15 @@ contract MiniVault is DeFiSaverActions {
         _;
     }
 
+    function actionEnabled(address action) external view returns (bool) {
+        return guard.enabled[action];
+    }
+
     function setActionEnabled(address action, bool enabled) external onlyOwner {
-        _setActionEnabled(action, enabled);
+        guard.setActionEnabled(action, enabled);
     }
 
     function executeAction(address action, bytes calldata params) external onlyOwner {
-        _executeAction(action, params);
+        guard.executeAction(action, params);
     }
 }

@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.24;
 
-import {DeFiSaverActions} from "../../src/DeFiSaverActions.sol";
+import {Guard} from "../../src/Guard.sol";
 import {MiniVault} from "./MiniVault.sol";
 
 interface Vm {
@@ -58,7 +58,7 @@ contract TestLogger {
     }
 }
 
-contract DeFiSaverActionsTest {
+contract GuardTest {
     Vm constant vm = Vm(address(uint160(uint256(keccak256("hevm cheat code")))));
     address constant ADAPTER = 0x30aB8926FBE6c3aeEf52aFC575E54FAD3ae84a24;
     TestLogger constant LOGGER = TestLogger(0xcE7a977Cac4a481bc84AC06b2Da0df614e621cf3);
@@ -102,8 +102,17 @@ contract DeFiSaverActionsTest {
         require(market.balanceOf(address(vault)) == 0);
     }
 
+    function testEachVaultHasItsOwnAllowlist() external {
+        MiniVault other = new MiniVault();
+        vault.setActionEnabled(ADAPTER, true);
+        require(vault.actionEnabled(ADAPTER));
+        require(!other.actionEnabled(ADAPTER));
+        vm.expectRevert(abi.encodeWithSelector(Guard.ActionDisabled.selector, ADAPTER));
+        other.executeAction(ADAPTER, depositParams(50));
+    }
+
     function testDisabledByDefaultAndAfterRemoval() external {
-        bytes memory reason = abi.encodeWithSelector(DeFiSaverActions.ActionDisabled.selector, ADAPTER);
+        bytes memory reason = abi.encodeWithSelector(Guard.ActionDisabled.selector, ADAPTER);
         vm.expectRevert(reason);
         vault.executeAction(ADAPTER, depositParams(50));
         vault.setActionEnabled(ADAPTER, true);
@@ -124,7 +133,7 @@ contract DeFiSaverActionsTest {
     }
 
     function testCannotEnableEmptyAddress() external {
-        vm.expectRevert(abi.encodeWithSelector(DeFiSaverActions.NoActionCode.selector, address(123)));
+        vm.expectRevert(abi.encodeWithSelector(Guard.NoActionCode.selector, address(123)));
         vault.setActionEnabled(address(123), true);
     }
 }
