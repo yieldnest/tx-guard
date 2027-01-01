@@ -1,3 +1,8 @@
 [profile.default]
-solc_version = "0.8.28"
-fs_permissions = [{ access = "read", path = "./test/defisaver/fixtures" }]
+auto_detect_solc = true
+remappings = ["defisaver/=lib/defisaver/contracts/"]
+# DeFi Saver pins 0.8.24. Keep the existing Euler examples on 0.8.28.
+compilation_restrictions = [
+    { paths = "test/examples/**/*.sol", version = "=0.8.28" },
+    { paths = "src/RiscZeroProof.sol", version = "=0.8.28" },
+]

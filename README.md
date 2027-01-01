@@ -15,3 +15,12 @@ Proposed transaction policies for vault curators. Guard checks who may call a ta
 | [Portfolio mandates and ZK proofs](docs/research/portfolio-proofs.md) | Strategy limits, volume accounting, data ingestion and a first prototype |
 
 The [December 2026 study](docs/research/results.md) found fixed ABI layouts in 87.8% of sampled instructions but only 59.6% of complete batches. These figures measure decoding complexity. They do not establish which transactions are safe to approve.
+
+## Run the Guard prototype
+
+The [mini vault test](test/defisaver/Guard.t.sol) builds the ERC-4626 action and logger from the pinned DeFi Saver submodule. Foundry selects Solidity 0.8.24 for this test and 0.8.28 for the Euler examples.
+
+```sh
+git submodule update --init lib/defisaver
+forge test
+```

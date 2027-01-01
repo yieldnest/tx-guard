@@ -1,0 +1,3 @@
+[submodule "lib/defisaver"]
+	path = lib/defisaver
+	url = https://github.com/defisaver/defisaver-v3-contracts.git
